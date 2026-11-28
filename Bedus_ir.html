@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>رویداد تا رویش | فهرست قسمت‌ها</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #060b14;
+      --bg-grad-1: rgba(34, 211, 238, 0.14);
+      --bg-grad-2: rgba(14, 165, 233, 0.12);
+      --card-bg: rgba(15, 23, 42, 0.85);
+      --card-border: rgba(34, 211, 238, 0.18);
+      --card-hover: rgba(20, 34, 61, 0.96);
+      --cyan: #22d3ee;
+      --sky: #38bdf8;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Vazirmatn", Tahoma, sans-serif;
+      color: var(--text);
+      min-height: 100vh;
+      background-color: var(--bg-dark);
+      background-image:
+        radial-gradient(circle at 85% 10%, var(--bg-grad-1), transparent 42%),
+        radial-gradient(circle at 15% 85%, var(--bg-grad-2), transparent 45%);
+      padding: 28px 16px 56px;
+      line-height: 1.75;
+    }
+
+    .wrapper {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .header-card {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.95), rgba(10, 17, 32, 0.92));
+      border: 1px solid rgba(34, 211, 238, 0.28);
+      border-radius: 24px;
+      padding: 26px 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+
+    .header-card::before {
+      content: "";
+      position: absolute;
+      top: -60px;
+      left: -60px;
+      width: 180px;
+      height: 180px;
+      background: radial-gradient(circle, rgba(34, 211, 238, 0.18), transparent 70%);
+      pointer-events: none;
+    }
+
+    .top-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--cyan);
+      background: rgba(34, 211, 238, 0.1);
+      border: 1px solid rgba(34, 211, 238, 0.28);
+      padding: 5px 13px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 10px var(--cyan);
+    }
+
+    h1 {
+      font-size: 1.75rem;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      margin-bottom: 6px;
+      background: linear-gradient(90deg, #ffffff, #a5f3fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .desc {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 18px;
+    }
+
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .pill-info {
+      font-size: 0.85rem;
+      color: #cbd5e1;
+      background: rgba(30, 41, 59, 0.8);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      padding: 7px 14px;
+      border-radius: 12px;
+    }
+
+    .eitaa-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #04101d;
+      background: linear-gradient(135deg, var(--cyan), var(--sky));
+      padding: 8px 16px;
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(34, 211, 238, 0.25);
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+
+    .eitaa-btn:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.06);
+    }
+
+    .intro-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      text-decoration: none;
+      color: var(--text);
+      background: linear-gradient(135deg, rgba(34, 211, 238, 0.14), rgba(15, 23, 42, 0.92));
+      border: 1px solid rgba(34, 211, 238, 0.42);
+      border-radius: 18px;
+      padding: 15px 18px;
+      margin-bottom: 14px;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .intro-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--cyan);
+      box-shadow: 0 10px 28px rgba(34, 211, 238, 0.16);
+    }
+
+    .intro-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #04101d;
+      background: var(--cyan);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-left: 10px;
+    }
+
+    .list-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .item-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 15px;
+      padding: 12px 16px;
+      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .item-row:hover {
+      background: var(--card-hover);
+      border-color: rgba(34, 211, 238, 0.5);
+      transform: translateX(-4px);
+    }
+
+    .left-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .num-chip {
+      min-width: 34px;
+      height: 34px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--cyan);
+      background: rgba(34, 211, 238, 0.1);
+      border: 1px solid rgba(34, 211, 238, 0.22);
+    }
+
+    .title-text {
+      font-size: 0.98rem;
+      font-weight: 600;
+    }
+
+    .link-pill {
+      direction: ltr;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--cyan);
+      background: rgba(34, 211, 238, 0.08);
+      border: 1px solid rgba(34, 211, 238, 0.24);
+      padding: 5px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .footer-note {
+      margin-top: 26px;
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <header class="header-card">
+      <div class="top-tag">
+        <span class="dot"></span>
+        <span>انجمن علمی علوم تربیتی واحد برادران | جشنواره حرکت</span>
+      </div>
+      <h1>رویداد تا رویش</h1>
+      <p class="desc">دسترسی سریع به مقدمه و تمامی ۳۰ قسمت مجموعه در پیام‌رسان ایتا</p>
+      <div class="action-bar">
+        <span class="pill-info">مقدمه + ۳۰ قسمت آماده</span>
+        <a class="eitaa-btn" href="https://eitaa.com/bedus_iriu" target="_blank" rel="noopener">کانال @bedus_iriu ↗</a>
+      </div>
+    </header>
+
+    <a class="intro-card" href="https://eitaa.com/bedus_iriu/747" target="_blank" rel="noopener">
+      <div class="left-group">
+        <span class="intro-badge">شروع</span>
+        <span class="title-text">مقدمه</span>
+      </div>
+      <span class="link-pill">──» لینک ↗</span>
+    </a>
+
+    <main id="episodesList" class="list-stack"></main>
+
+    <footer class="footer-note">
+      دبیر انجمن: سید یوسف بهاری · استاد مشاور: دکتر سمیه ابراهیمی کوشک‌مهدی
+    </footer>
+  </div>
+
+  <script>
+    const totalEpisodes = 30;
+    const baseUrl = "https://eitaa.com/bedus_iriu/";
+    const container = document.getElementById("episodesList");
+
+    let html = "";
+    for (let i = 1; i <= totalEpisodes; i++) {
+      const postNum = 747 + i;
+      html += `
+        <a class="item-row" href="${baseUrl}${postNum}" target="_blank" rel="noopener">
+          <div class="left-group">
+            <span class="num-chip">${i}</span>
+            <span class="title-text">قسمت ${i}</span>
+          </div>
+          <span class="link-pill">──» لینک ↗</span>
+        </a>
+      `;
+    }
+    container.innerHTML = html;
+  </script>
+</body>
+</html>
